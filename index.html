@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Бурмалда-дыни от Мурода</title>
+		<meta
+			name="description"
+			content="Дыни от Мурода «Бурмалда» в историческом центре Бухары: Сочные дыни, Экскурсии по саду, и многое другое."
+		/>
+		<meta name="theme-color" content="#0e1a33" />
+
+		<!-- Если JS включён, сразу меняем класс (нужно для анимаций появления) -->
+		<script>
+			document.documentElement.className = 'js';
+		</script>
+
+		<!-- Шрифты (без интернета подставятся системные) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- media="print" + onload: шрифты не блокируют показ прелоадера -->
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+			media="print"
+			onload="this.media = 'all'"
+		/>
+		<noscript>
+			<link
+				rel="stylesheet"
+				href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
+			/>
+		</noscript>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+
+	<body>
+		<!-- ===== Прелоадер: рисуется логотип-купол ===== -->
+		<div class="preloader" id="preloader" aria-hidden="true">
+			<div class="preloader__inner">
+				<svg class="preloader__logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+					<path pathLength="1" d="M6 42h36" />
+					<path pathLength="1" d="M11 42V27C11 19.5 16.5 14.5 24 11c7.5 3.5 13 8.5 13 16v15" />
+					<path pathLength="1" d="M19.5 42v-7a4.5 4.5 0 0 1 9 0v7" />
+					<path pathLength="1" d="M24 11V4.5" />
+				</svg>
+				<div class="preloader__name">Бурмалда</div>
+				<div class="preloader__bar"><span></span></div>
+			</div>
+		</div>
+
+		<!-- Полоса прогресса прокрутки -->
+		<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+		<!-- ===== Шапка ===== -->
+		<header class="header" id="header">
+			<div class="container header__inner">
+				<a href="#top" class="logo" aria-label="Бурмалда — на главную">
+					<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M6 42h36" />
+						<path d="M11 42V27C11 19.5 16.5 14.5 24 11c7.5 3.5 13 8.5 13 16v15" />
+						<path d="M19.5 42v-7a4.5 4.5 0 0 1 9 0v7" />
+						<path d="M24 11V4.5" />
+					</svg>
+					<span>Бурмалда<small>juicy-melons</small></span>
+				</a>
+
+				<nav class="nav" id="nav" aria-label="Основное меню">
+					<a class="nav__link" href="#about">Об дынях</a>
+					<a class="nav__link" href="#rooms">Количество дынь</a>
+					<a class="nav__link" href="#services">Услуги</a>
+					<a class="nav__link" href="#gallery">Галерея</a>
+					<a class="nav__link" href="#reviews">Отзывы</a>
+					<a class="nav__link" href="#contacts">Контакты</a>
+				</nav>
+
+				<a href="tel:+998661234567" class="header__phone">
+					<span class="header__phone-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+						</svg>
+					</span>
+					<span class="header__phone-text">+998 95-445-10-36</span>
+				</a>
+
+				<button class="burger" id="burger" type="button" aria-label="Открыть меню дынь" aria-expanded="false" aria-controls="nav">
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+		</header>
+
+		<main>
+			<!-- ===== Главный экран ===== -->
+			<section class="hero" id="top">
+				<div class="hero__bg">
+					<img
+						src="https://71015.selcdn.ru/media/media_article_cover_image/5456290/original.jpg"
+						srcset="
+							https://71015.selcdn.ru/media/media_article_cover_image/5456290/original.jpg   800w,
+							https://71015.selcdn.ru/media/media_article_cover_image/5456290/original.jpg 1280w,
+							https://71015.selcdn.ru/media/media_article_cover_image/5456290/original.jpg 1920w
+						"
+						sizes="100vw"
+						alt=""
+						fetchpriority="high"
+					/>
+				</div>
+				<div class="hero__overlay"></div>
+				<div class="hero__particles" id="particles" aria-hidden="true"></div>
+
+				<div class="container hero__content">
+					<p class="hero__eyebrow intro" style="--d: 0.1s">
+						<span class="stars" aria-label="4 звезды">★★★★</span> Бутик-дынь · Бухара
+					</p>
+					<h1 class="hero__title">
+						<span data-split>Дыни от Мурода</span>
+						<em class="hero__title-accent" data-split>в сердце Бухары</em>
+					</h1>
+					<p class="hero__subtitle intro" style="--d: 1.3s">
+						Ваша дыня
+						<span class="typed" id="typed" data-words="сочная|вкусная|водянистая|сладкая"></span><span class="typed-cursor" aria-hidden="true"></span>
+					</p>
+					<div class="hero__actions intro" style="--d: 1.5s">
+						<a href="#booking" class="btn btn--gold">Купить</a>
+						<a href="#rooms" class="btn btn--ghost">Смотреть дыни</a>
+					</div>
+				</div>
+
+				<a href="#about" class="scroll-down intro" style="--d: 2s" aria-label="Прокрутить вниз"></a>
+			</section>
+
+			<!-- ===== Бегущая строка ===== -->
+			<div class="marquee" aria-hidden="true">
+				<div class="marquee__inner">
+					<div class="marquee__group">
+						<span class="marquee__item">Сочность включёна</span>
+						<span class="marquee__item">Дешево</span>
+						<span class="marquee__item">Выращенно с душой</span>
+						<span class="marquee__item">Сразу в руки</span>
+						<span class="marquee__item">Есть доставка</span>
+						<span class="marquee__item">Экскурсии по садам</span>
+					</div>
+					<div class="marquee__group">
+						<span class="marquee__item">Сочность включёна</span>
+						<span class="marquee__item">Дешево</span>
+						<span class="marquee__item">Выращенно с душой</span>
+						<span class="marquee__item">Сразу в руки</span>
+						<span class="marquee__item">Есть доставка</span>
+						<span class="marquee__item">Экскурсии по садам</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- ===== Об дынях ===== -->
+			<section class="section about" id="about">
+				<div class="container about__grid">
+					<div class="about__media">
+						<div class="about__img about__img--main img-frame" data-reveal="curtain">
+							<img
+								src="https://www.diets.ru/data/cache/2011aug/26/11/349948_34951-150x0.jpg"
+								alt="Сочная дыня "
+								loading="lazy"
+							/>
+						</div>
+						<div class="about__img about__img--small img-frame" data-reveal="zoom" data-delay="400">
+							<img
+								src="https://cdn2.botanichka.ru/wp-content/uploads/2020/10/muskusnaya-dyinya-ili-kantalupa-udivitelnyie-sorta-s-oranzhevoy-myakotyu-01.jpg"
+								alt="Дыня круглая"
+								loading="lazy"
+							/>
+						</div>
+						<div class="about__badge" data-reveal="zoom" data-delay="700" aria-hidden="true">
+							<svg viewBox="0 0 120 120">
+								<defs>
+									<path id="badgeCircle" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
+								</defs>
+								<text>
+									<textPath href="#badgeCircle" textLength="280">БУРМАЛДА · БУХАРА · С 1945 ГОДА ·</textPath>
+								</text>
+							</svg>
+							<span class="about__badge-star">✦</span>
+						</div>
+					</div>
+
+					<div class="about__content">
+						<span class="eyebrow" data-reveal="fade-up">Об отеле</span>
+						<h2 class="section-title" data-reveal="fade-up" data-delay="100">Дыни, проверенные поколениями</h2>
+						<p class="section-text" data-reveal="fade-up" data-delay="200">
+							«Бурмалда» — предприятие созданное для удобства семей, все виды дынь ради вас.
+						</p>
+
+						<ul class="about__list">
+							<li data-reveal="fade-left" data-delay="250">проверенные поколениями дыни</li>
+							<li data-reveal="fade-left" data-delay="350">Все виды дынь</li>
+							<li data-reveal="fade-left" data-delay="450">Сочные и вкусные</li>
+							<li data-reveal="fade-left" data-delay="550">экскурсия по садам</li>
+						</ul>
+
+						<div class="counters">
+							<div class="counter" data-reveal="fade-up" data-delay="0">
+								<span class="counter__num" data-count="81">0</span>
+								<span class="counter__label">год кормим гостей</span>
+							</div>
+							<div class="counter" data-reveal="fade-up" data-delay="120">
+								<span class="counter__num" data-count="100" data-suffix="+">0</span>
+								<span class="counter__label">сортов дынь</span>
+							</div>
+							<div class="counter" data-reveal="fade-up" data-delay="240">
+								<span class="counter__num" data-count="10000" data-suffix="+">0</span>
+								<span class="counter__label">довольных гостей</span>
+							</div>
+							<div class="counter" data-reveal="fade-up" data-delay="360">
+								<span class="counter__num" data-count="4.9" data-decimals="1">0</span>
+								<span class="counter__label">средняя оценка</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== Сорта ===== -->
+			<section class="section rooms pattern-bg" id="rooms">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow" data-reveal="fade-up">Сорта</span>
+						<h2 class="section-title" data-reveal="fade-up" data-delay="100">Выберите свой сорт</h2>
+						<div class="divider" data-reveal="zoom" data-delay="200" aria-hidden="true"><span>✦</span></div>
+						<p class="section-text" data-reveal="fade-up" data-delay="300">
+							Все дыни проверяются, сочные и вкусные. 
+						</p>
+					</div>
+
+					<div class="rooms__grid">
+						<div class="rooms__item" data-reveal="fade-up" data-delay="0">
+							<article class="room-card" data-tilt>
+								<div class="room-card__media img-frame">
+									<img
+										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmQ3y-pbR3Aph9qWZEKUl7Qm9TjtrNQDVslRu88UKU8g&s=1024"
+										alt="Сорт «Кук дуппи»"
+										loading="lazy"
+									/>
+								</div>
+								<div class="room-card__body">
+									<h3 class="room-card__title">Кук дуппи</h3>
+									<ul class="room-card__features">
+										<li>округлая или слегка сплюстнутая</li>
+										<li>тёмно зелёная кожура</li>
+										<li>мякоть нежная</li>
+									</ul>
+									<p class="room-card__text">Традиционный среднеазиатский летний сорт дыни.</p>
+									<div class="room-card__footer">
+										<div class="price"><span class="price__value">20000</span><span class="price__unit">сум / кг</span></div>
+										<a href="#booking" class="btn btn--dark btn--sm" data-room="standard">Выбрать</a>
+									</div>
+								</div>
+							</article>
+						</div>
+
+						<div class="rooms__item" data-reveal="fade-up" data-delay="0">
+							<article class="room-card" data-tilt>
+								<div class="room-card__media img-frame">
+									<img
+										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQORok-R-CWCcpPAT5Ci83Tc26lARpwb1-b_2RYhAj2OQ&s=1024"
+										alt="Сорт «Кассаба»"
+										loading="lazy"
+									/>
+								</div>
+								<div class="room-card__body">
+									<h3 class="room-card__title">Кассаба</h3>
+									<ul class="room-card__features">
+										<li>Зимняя разновидность</li>
+										<li>Крупный плод</li>
+										<li>мякоть толстая, белая или светло-кремовая</li>
+									</ul>
+									<p class="room-card__text">Популярный бахчевой сорт с морщинистой ярко-желтой кожурой, сладкой светлой мякотью и отсутствием сильного мускусного запаха.</p>
+									<div class="room-card__footer">
+										<div class="price"><span class="price__value">4500</span><span class="price__unit">сум / кг</span></div>
+										<a href="#booking" class="btn btn--dark btn--sm" data-room="standard">Выбрать</a>
+									</div>
+								</div>
+							</article>
+						</div>
+
+						<div class="rooms__item" data-reveal="fade-up" data-delay="0">
+							<article class="room-card" data-tilt>
+								<div class="room-card__media img-frame">
+									<img
+										src="https://ir-20.ozone.ru/s3/multimedia-2/c1000/6246063422.jpg"
+										alt="Сорт «Торпеда»"
+										loading="lazy"
+									/>
+								</div>
+								<div class="room-card__body">
+									<h3 class="room-card__title">Торпеда</h3>
+									<ul class="room-card__features">
+										<li>Удлинённая</li>
+										<li>с нежной белой мякотью</li>
+										<li>тонким ароматом</li>
+									</ul>
+									<p class="room-card__text">самый известный среднеазиатский позднеспелый сорт дыни.</p>
+									<div class="room-card__footer">
+										<div class="price"><span class="price__value">5000</span><span class="price__unit">сум / кг</span></div>
+										<a href="#booking" class="btn btn--dark btn--sm" data-room="standard">Выбрать</a>
+									</div>
+								</div>
+							</article>
+						</div>
+
+						<div class="rooms__item" data-reveal="fade-up" data-delay="150">
+							<article class="room-card room-card--featured" data-tilt>
+								<div class="room-card__media img-frame">
+									<img
+										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgj_UiFs7ntnD2VI7s8TcX9cyo-KH1zpBY1MWFCkuGRw&s=1024"
+										alt="Сорт «Гуляби»"
+										loading="lazy"
+									/>
+									<span class="room-card__badge">Хит</span>
+								</div>
+								<div class="room-card__body">
+									<h3 class="room-card__title">Гуляби</h3>
+									<ul class="room-card__features">
+										<li>округлая или овальная</li>
+										<li>Очень сладкая</li>
+										<li>с плотной белой или зеленoвaтой мякотью</li>
+									</ul>
+									<p class="room-card__text">Легендарный среднеазиатский зимний сортотип дыни,родом из Хорезмского оазиса.</p>
+									<div class="room-card__footer">
+										<div class="price"><span class="price__value">15000</span><span class="price__unit">сум / кг</span></div>
+										<a href="#booking" class="btn btn--gold btn--sm" data-room="deluxe">Выбрать</a>
+									</div>
+								</div>
+							</article>
+						</div>
+
+						<div class="rooms__item" data-reveal="fade-up" data-delay="300">
+							<article class="room-card" data-tilt>
+								<div class="room-card__media img-frame">
+									<img
+										src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5-WQJ91Igzo4NSTD2SMXYWggAja6iiu9poh0tDzMhEQ&s=1024"
+										alt="Сорт «Юбари Кинг»"
+										loading="lazy"
+									/>
+								</div>
+								<div class="room-card__body">
+									<h3 class="room-card__title">Юбари Кинг</h3>
+									<ul class="room-card__features">
+										<li>идеально круглый</li>
+										<li>невероятно сочный</li>
+										<li>Самый дорогой</li>
+									</ul>
+									<p class="room-card__text">редкий японский сорт дыни-канталупы, известный как один из самых дорогих бахчевых культур в мире.</p>
+									<div class="room-card__footer">
+										<div class="price"><span class="price__value">720 000</span><span class="price__unit">сум / штуку</span></div>
+										<a href="#booking" class="btn btn--dark btn--sm" data-room="suite">Выбрать</a>
+									</div>
+								</div>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== Услуги ===== -->
+			<section class="section services" id="services">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow" data-reveal="fade-up">Услуги</span>
+						<h2 class="section-title" data-reveal="fade-up" data-delay="100">Всё для вашего комфорта</h2>
+						<div class="divider" data-reveal="zoom" data-delay="200" aria-hidden="true"><span>✦</span></div>
+					</div>
+
+					<div class="services__grid">
+						<article class="service" data-reveal="flip" data-delay="0">
+							<span class="service__num">01</span>
+							<span class="service__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" /><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" /><path d="M3 21h15" /><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M12 2.5c-.6.8-.6 1.7 0 2.5" /></svg>
+							</span>
+							<h3 class="service__title">Чай в подарок</h3>
+							<p class="service__text">Зеленый, черный, травяной, фруктовые чаи на выбор</p>
+						</article>
+
+						<article class="service" data-reveal="flip" data-delay="100">
+							<span class="service__num">02</span>
+							<span class="service__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0" /><path d="M5 12.4a10 10 0 0 1 14 0" /><path d="M8.5 16a5 5 0 0 1 7 0" /><circle cx="12" cy="19.5" r="1" /></svg>
+							</span>
+							<h3 class="service__title">Бесплатный Wi‑Fi в саду</h3>
+							<p class="service__text">Быстрый интернет в садах, во внутреннем дворе и на парковке.</p>
+						</article>
+
+						<article class="service" data-reveal="flip" data-delay="200">
+							<span class="service__num">03</span>
+							<span class="service__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><path d="M3 17v-4.5L5.5 7h13l2.5 5.5V17" /><path d="M3 12.5h18" /><path d="M9.5 17h5" /><circle cx="6.5" cy="17" r="2" /><circle cx="17.5" cy="17" r="2" /></svg>
+							</span>
+							<h3 class="service__title">Доставка 24/7</h3>
+							<p class="service__text">Доставим в любую точку города в любое время.</p>
+						</article>
+
+						<article class="service" data-reveal="flip" data-delay="300">
+							<span class="service__num">04</span>
+							<span class="service__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><path d="M12 21c-4.5 0-8.5-3-8.5-8 3.2 0 6.3 1.6 8.5 4.2 2.2-2.6 5.3-4.2 8.5-4.2 0 5-4 8-8.5 8z" /><path d="M12 17.2c-2.2-3.2-2.2-7.6 0-11.7 2.2 4.1 2.2 8.5 0 11.7z" /></svg>
+							</span>
+							<h3 class="service__title">Экскурсии по садам</h3>
+							<p class="service__text">Восточные сады, расслабляющая музыка и травяной чай после прогулок.</p>
+						</article>
+
+						<article class="service" data-reveal="flip" data-delay="400">
+							<span class="service__num">05</span>
+							<span class="service__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2z" /></svg>
+							</span>
+							<h3 class="service__title">Экскурсии по Бухаре</h3>
+							<p class="service__text">Прогулки по Бухаре с гидом на русском, английском и узбекском языках.</p>
+						</article>
+
+						<article class="service" data-reveal="flip" data-delay="500">
+							<span class="service__num">06</span>
+							<span class="service__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M10 17V7h3a3 3 0 0 1 0 6h-3" /></svg>
+							</span>
+							<h3 class="service__title">Парковка</h3>
+							<p class="service__text">Бесплатная охраняемая парковка на территории сада.</p>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== Параллакс-цитата ===== -->
+			<section class="parallax">
+				<div class="parallax__bg" data-parallax="0.15">
+					<img
+						src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReFRRKBhofR_V73lI-zH0-I8t-fwe6oqke5tMRHb3NGg&s=1024"
+						alt=""
+						loading="lazy"
+					/>
+				</div>
+				<div class="parallax__overlay"></div>
+				<div class="container parallax__content">
+					<svg class="parallax__ornament" viewBox="0 0 100 100" aria-hidden="true">
+						<g fill="none" stroke="currentColor" stroke-width="1.2">
+							<rect x="22" y="22" width="56" height="56" />
+							<rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" />
+							<circle cx="50" cy="50" r="16" />
+							<circle cx="50" cy="50" r="6" />
+						</g>
+					</svg>
+					<blockquote class="parallax__quote" data-reveal="blur">«Во всём мире свет падает с неба, и лишь в Бухаре он идёт от земли»</blockquote>
+					<p class="parallax__cite" data-reveal="fade-up" data-delay="200">— Бухарская поговорка</p>
+					<a href="#booking" class="btn btn--gold" data-reveal="zoom" data-delay="400">Заказать дыню</a>
+				</div>
+			</section>
+
+			<!-- ===== Галерея ===== -->
+			<section class="section gallery" id="gallery">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow" data-reveal="fade-up">Галерея</span>
+						<h2 class="section-title" data-reveal="fade-up" data-delay="100">Атмосфера садов</h2>
+						<div class="divider" data-reveal="zoom" data-delay="200" aria-hidden="true"><span>✦</span></div>
+					</div>
+
+					<div class="gallery__grid">
+						<a class="gallery__item gallery__item--big" data-reveal="zoom" data-delay="0"
+							href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvHO9Nkaym9dPi9kfYMxoE8WjNfm8ljtGKp-MBJuzAAA&s=1024">
+							<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvHO9Nkaym9dPi9kfYMxoE8WjNfm8ljtGKp-MBJuzAAA&s=1024" alt="Сад вечером" loading="lazy" />
+							<span class="gallery__caption">Сад вечером</span>
+						</a>
+						<a class="gallery__item" data-reveal="zoom" data-delay="100"
+							href="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=1600&q=80">
+							<img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&h=600&q=70" alt="Чайная церемония во дворике" loading="lazy" />
+							<span class="gallery__caption">Чайная церемония во дворике</span>
+						</a>
+						<a class="gallery__item gallery__item--tall" data-reveal="zoom" data-delay="200"
+							href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZvNIl84cwaMCVdgbXd9dC5z5XWUbUhI176cgLiIJCGg&s=10">
+							<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZvNIl84cwaMCVdgbXd9dC5z5XWUbUhI176cgLiIJCGg&s=10" alt="Терраса в восточном стиле" loading="lazy" />
+							<span class="gallery__caption">Терраса в восточном стиле</span>
+						</a>
+						<a class="gallery__item" data-reveal="zoom" data-delay="300"
+							href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkhWSaY3i8F1CxIJ3p7CsogKOhOfj_Mqt4ZA3JrYXN5g&s=10">
+							<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkhWSaY3i8F1CxIJ3p7CsogKOhOfj_Mqt4ZA3JrYXN5g&s=10" alt="Своя кофейня в саду" loading="lazy" />
+							<span class="gallery__caption">Своя кофейня в саду</span>
+						</a>
+						<a class="gallery__item gallery__item--wide" data-reveal="zoom" data-delay="100"
+							href="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80">
+							<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&h=500&q=70" alt="Ужин в ресторане отеля" loading="lazy" />
+							<span class="gallery__caption">Ужин в ресторане сада</span>
+						</a>
+						<a class="gallery__item gallery__item--wide" data-reveal="zoom" data-delay="200"
+							href="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80">
+							<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&h=500&q=70" alt="Блюда национальной кухни" loading="lazy" />
+							<span class="gallery__caption">Блюда национальной кухни</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== Отзывы (ОБРАЗЕЦ: замените реальными отзывами гостей) ===== -->
+			<section class="section reviews pattern-bg" id="reviews">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow" data-reveal="fade-up">Отзывы</span>
+						<h2 class="section-title" data-reveal="fade-up" data-delay="100">Что говорят гости</h2>
+						<div class="divider" data-reveal="zoom" data-delay="200" aria-hidden="true"><span>✦</span></div>
+					</div>
+
+					<div class="slider" id="slider" data-reveal="fade-up" data-delay="200">
+						<div class="slider__viewport" aria-live="polite">
+							<article class="review">
+								<div class="review__stars" aria-label="Оценка 5 из 5"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+								<p class="review__text">Отличный вариант для тех, кто любит сладкие, ароматные плоды. Главное — брать спелый экземпляр с выраженным запахом и целой коркой без вмятин.</p>
+								<div class="review__author"><span class="review__avatar">А</span><span><strong>Нафиса</strong><small>Бухара · октябрь 2026</small></span></div>
+							</article>
+							<article class="review">
+								<div class="review__stars" aria-label="Оценка 5 из 5"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+								<p class="review__text">Очень вкучно, сладко и сочно. Обожрался до сыта, всем рекомендую!</p>
+								<div class="review__author"><span class="review__avatar">Т</span><span><strong>Тимур</strong><small>Геофизика · ноябырь 2026</small></span></div>
+							</article>
+							<article class="review">
+								<div class="review__stars" aria-label="Оценка 5 из 5"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+								<p class="review__text">Очень красивые сады, вкусные блюда и дыни, очень понравилось!.</p>
+								<div class="review__author"><span class="review__avatar">О</span><span><strong>Мирон</strong><small>Октябрь · август 2026</small></span></div>
+							</article>
+							<article class="review">
+								<div class="review__stars" aria-label="Оценка 5 из 5"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+								<p class="review__text">Забронировали сад на годовщину свадьбы. Встретили с фруктами и цветами, а гид из сада провёл лучшии экскурсии по садам.</p>
+								<div class="review__author"><span class="review__avatar">Д</span><span><strong>Шохрух</strong><small>Бухара · июнь 2026</small></span></div>
+							</article>
+						</div>
+
+						<div class="slider__controls">
+							<button class="slider__arrow" type="button" data-dir="-1" aria-label="Предыдущий отзыв">
+								<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+							</button>
+							<div class="slider__dots"></div>
+							<button class="slider__arrow" type="button" data-dir="1" aria-label="Следующий отзыв">
+								<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+							</button>
+						</div>
+						<div class="slider__progress" aria-hidden="true"><span></span></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== Бронирование ===== -->
+			<!-- ДЕМО: форма проверяет поля в браузере, но никуда не отправляет данные.
+			     Для реальных заявок нужен сервер (или Telegram-бот) с проверкой данных на стороне сервера. -->
+			<section class="section booking" id="booking">
+				<div class="container booking__grid">
+					<div class="booking__info">
+						<span class="eyebrow eyebrow--light" data-reveal="fade-up">Заказать или забронировать</span>
+						<h2 class="section-title section-title--light" data-reveal="fade-up" data-delay="100">Забронируйте сад или закажите дыню мечты</h2>
+						<p class="booking__text" data-reveal="fade-up" data-delay="200">
+							Оставьте заявку — администратор перезвонит в течение 15 минут и подтвердит бронь.
+						</p>
+						<ul class="booking__perks">
+							<li data-reveal="fade-right" data-delay="300">Бесплатная отмена за 48 часов</li>
+							<li data-reveal="fade-right" data-delay="400">Лучшая цена при прямом бронировании</li>
+							<li data-reveal="fade-right" data-delay="500">Раннее прибытие по запросу</li>
+						</ul>
+					</div>
+
+					<form class="booking__form" id="bookingForm" novalidate data-reveal="fade-left" data-delay="200">
+						<div class="field">
+							<input id="name" name="name" type="text" placeholder=" " autocomplete="name" maxlength="60" required />
+							<label for="name">Ваше имя</label>
+							<span class="field__error" aria-live="polite"></span>
+						</div>
+						<div class="field">
+							<input id="phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" maxlength="20" required />
+							<label for="phone">Телефон</label>
+							<span class="field__error" aria-live="polite"></span>
+						</div>
+						<div class="field-row">
+							<div class="field field--static">
+								<input id="checkin" name="checkin" type="date" required />
+								<label for="checkin">Заезд в сад</label>
+								<span class="field__error" aria-live="polite"></span>
+							</div>
+							<div class="field field--static">
+								<input id="checkout" name="checkout" type="date" required />
+								<label for="checkout">Выезд из сада</label>
+								<span class="field__error" aria-live="polite"></span>
+							</div>
+						</div>
+						<div class="field-row">
+							<div class="field field--static">
+								<select id="room" name="room" required>
+									<option value="" disabled selected>Выберите сорт</option>
+									<option value="standard" data-price="5000">Торпеда</option>
+									<option value="deluxe" data-price="15000">Гуляби</option>
+									<option value="suite" data-price="720000">Юбари Кинг</option>
+									<option value="custom" data-price="20000">Кук дуппи</option>
+									<option value="custom2" data-price="4500">Кассаба</option>
+								</select>
+								<label for="room">Сорт</label>
+								<span class="field__error" aria-live="polite"></span>
+							</div>
+							<div class="field field--static">
+								<select id="guests" name="guests">
+									<option value="1">2+ гость</option>
+									<option value="2" selected>5+ гостя</option>
+									<option value="3">10+ гостей</option>
+									<option value="4">15+ гостей</option>
+								</select>
+								<label for="guests">Гости</label>
+								<span class="field__error" aria-live="polite"></span>
+							</div>
+						</div>
+
+						<div class="booking__summary" id="bookingSummary" aria-live="polite">
+							<span class="booking__summary-text">Выберите даты и номер — посчитаем стоимость</span>
+							<strong class="booking__summary-total"></strong>
+						</div>
+
+						<button type="submit" class="btn btn--gold btn--block">
+							<span class="btn__label">Отправить заявку</span>
+							<span class="btn__spinner" aria-hidden="true"></span>
+						</button>
+
+						<div class="booking__success" role="status">
+							<svg class="booking__check" viewBox="0 0 52 52" aria-hidden="true">
+								<circle cx="26" cy="26" r="24" pathLength="1" />
+								<path d="M15 27l7 7 15-15" pathLength="1" />
+							</svg>
+							<h3>Спасибо за заявку!</h3>
+							<p>Мы перезвоним вам в ближайшее время.</p>
+							<button type="button" class="btn btn--ghost-dark btn--sm" id="bookingAgain">Новая заявка</button>
+						</div>
+					</form>
+				</div>
+			</section>
+
+			<!-- ===== Контакты ===== -->
+			<section class="section contacts" id="contacts">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow" data-reveal="fade-up">Контакты</span>
+						<h2 class="section-title" data-reveal="fade-up" data-delay="100">Ждём вас в саду</h2>
+						<div class="divider" data-reveal="zoom" data-delay="200" aria-hidden="true"><span>✦</span></div>
+					</div>
+
+					<div class="contacts__grid">
+						<div class="contacts__card" data-reveal="fade-right">
+							<ul class="contacts__list">
+								<li>
+									<span class="contacts__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg></span>
+									<span><small>Адрес</small>г. Бухара, ул. Регистан, 15</span>
+								</li>
+								<li>
+									<span class="contacts__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></span>
+									<span><small>Телефон</small><a href="tel:+998954451036">+998 95 445-10-36</a></span>
+								</li>
+								<li>
+									<span class="contacts__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></span>
+									<span><small>Почта</small><a href="mailto:info@Burmalda-garden.uz">info@Burmalda-garden.uz</a></span>
+								</li>
+								<li>
+									<span class="contacts__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+									<span><small>Ресепшн</small>Круглосуточно · заезд с 14:00, выезд до 12:00</span>
+								</li>
+							</ul>
+
+							<div class="socials">
+								<a href="#" class="social" aria-label="Telegram">
+									<svg viewBox="0 0 24 24"><path d="M21.5 4.5L2.8 11.4l5.7 2.1 2.2 6.4 3.3-4 5 3.7 2.5-15.1z" /><path d="M8.5 13.5l13-9" /></svg>
+								</a>
+								<a href="#" class="social" aria-label="Instagram">
+									<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".6" /></svg>
+								</a>
+								<a href="#" class="social" aria-label="WhatsApp">
+									<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.7 7.1L3.5 20.5l1.4-4.6A8 8 0 1 1 20 12z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1-2L9 9.5z" /></svg>
+								</a>
+							</div>
+						</div>
+
+						<div class="contacts__map" data-reveal="zoom" data-delay="200">
+							<div class="map" aria-hidden="true">
+								<span class="map__road map__road--1"></span>
+								<span class="map__road map__road--2"></span>
+								<span class="map__road map__road--3"></span>
+								<span class="map__park"></span>
+								<span class="map__pin">
+									<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M11 42V27C11 19.5 16.5 14.5 24 11c7.5 3.5 13 8.5 13 16v15H11z" />
+									</svg>
+								</span>
+								<span class="map__label">Бурмалда</span>
+							</div>
+							<a
+								class="btn btn--dark map__btn"
+								href="https://www.google.com/maps/search/?api=1&query=Registan+Square+Samarkand"
+								target="_blank"
+								rel="noopener"
+								>Открыть на карте</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- ===== Подвал ===== -->
+		<footer class="footer">
+			<div class="footer__waves" aria-hidden="true">
+				<span class="wave wave--back"></span>
+				<span class="wave wave--front"></span>
+			</div>
+			<div class="container footer__inner">
+				<a href="#top" class="logo logo--footer" aria-label="Лазур — наверх">
+					<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M6 42h36" />
+						<path d="M11 42V27C11 19.5 16.5 14.5 24 11c7.5 3.5 13 8.5 13 16v15" />
+						<path d="M19.5 42v-7a4.5 4.5 0 0 1 9 0v7" />
+						<path d="M24 11V4.5" />
+					</svg>
+					<span>Бурмалда<small>garden</small></span>
+				</a>
+				<nav class="footer__nav" aria-label="Меню в подвале">
+					<a href="#about">Об саде</a>
+					<a href="#rooms">Сорта </a>
+					<a href="#services">Услуги</a>
+					<a href="#booking">Бронирование и заказ</a>
+					<a href="#contacts">Контакты</a>
+				</nav>
+				<p class="footer__copy">© <span id="year">2026</span>  Сад- «Бурмалда», Бухара</p>
+			</div>
+		</footer>
+
+		<!-- Кнопка «наверх» с кольцом прогресса -->
+		<button class="to-top" id="toTop" type="button" aria-label="Наверх">
+			<svg class="to-top__ring" viewBox="0 0 48 48" aria-hidden="true">
+				<circle cx="24" cy="24" r="22" class="to-top__track" />
+				<circle cx="24" cy="24" r="22" class="to-top__bar" pathLength="100" />
+			</svg>
+			<svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+		</button>
+
+		<!-- Лайтбокс для галереи -->
+		<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+			<button class="lightbox__close" type="button" aria-label="Закрыть">
+				<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+			</button>
+			<button class="lightbox__nav lightbox__nav--prev" type="button" data-dir="-1" aria-label="Предыдущее фото">
+				<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+			</button>
+			<figure class="lightbox__figure">
+				<img class="lightbox__img" src="data:," alt="" />
+				<figcaption class="lightbox__caption"></figcaption>
+			</figure>
+			<button class="lightbox__nav lightbox__nav--next" type="button" data-dir="1" aria-label="Следующее фото">
+				<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+			</button>
+			<span class="lightbox__counter"></span>
+		</div>
+
+		<script src="script.js" defer></script>
+	</body>
+</html>
